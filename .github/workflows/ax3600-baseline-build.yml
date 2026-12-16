@@ -1,0 +1,38 @@
+name: AX3600 baseline compile
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "UPSTREAM.lock"
+      - "scripts/build-ax3600-baseline.sh"
+      - ".github/workflows/ax3600-baseline-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: Compile pinned IPQ807x AX3600 baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Git
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git
+
+      - name: Build AX3600 baseline
+        run: bash scripts/build-ax3600-baseline.sh
+
+      - name: Upload build log only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ax3600-baseline-build-log
+          path: ax3600-baseline-build.log
+          if-no-files-found: warn
+          retention-days: 14
