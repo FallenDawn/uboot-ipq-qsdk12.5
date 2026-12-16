@@ -1,0 +1,10 @@
+# Upstream source lock
+
+Repository: https://github.com/chenxin527/uboot-qsdk12.5-build
+License: GPL-2.0
+Default branch at import: main
+Pinned commit: 9ce315735ac88fd0a7c7697bc527a8616ed0a972
+
+This project uses the upstream tree as a build-time source dependency. It does not
+copy the upstream staging_dir or generated toolchains into this repository.
+The pin is intentional: builds must not silently change when upstream moves.
